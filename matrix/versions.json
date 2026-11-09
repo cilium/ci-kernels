@@ -1,0 +1,37 @@
+[
+  {
+    "version": "7.3-rc4",
+    "channel": "mainline",
+    "image_tag": "mainline"
+  },
+  {
+    "version": "7.2.7",
+    "channel": "stable",
+    "image_tag": "stable"
+  },
+  {
+    "version": "6.18.53",
+    "channel": "longterm",
+    "image_tag": "longterm"
+  },
+  {
+    "version": "6.12.111",
+    "channel": "longterm"
+  },
+  {
+    "version": "6.6.157",
+    "channel": "longterm"
+  },
+  {
+    "version": "6.1.188",
+    "channel": "longterm"
+  },
+  {
+    "version": "5.15.221",
+    "channel": "longterm"
+  },
+  {
+    "version": "5.10.270",
+    "channel": "longterm"
+  }
+]
