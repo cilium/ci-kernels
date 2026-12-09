@@ -17,7 +17,7 @@ COPY llvm.pref /etc/apt/preferences.d/
 
 # Bake the appropriate clang version into the container
 ARG CLANG_VERSION=22
-ARG PAHOLE_VERSION=6fd0dacc9418b103af4245ab300b9c135bcdb383
+ARG PAHOLE_VERSION=9722a4b6ca771c28b191ae290b1f73289cbbe1f2
 ENV CLANG=clang-${CLANG_VERSION}
 ENV LLC=llc-${CLANG_VERSION}
 ENV LLVM_OBJCOPY=llvm-objcopy-${CLANG_VERSION}
