@@ -19,14 +19,12 @@ particular about targeting specific versions.
 <!-- versions:begin -->
 | Version | Channel | Image | Tag |
 |---|---|---|---|
-| 7.3-rc4 | mainline | `ghcr.io/cilium/ci-kernels:7.3-rc4` | mainline |
-| 7.2.7 | stable | `ghcr.io/cilium/ci-kernels:7.2.7` | stable |
-| 6.18.53 | longterm | `ghcr.io/cilium/ci-kernels:6.18.53` | longterm |
-| 6.12.111 | longterm | `ghcr.io/cilium/ci-kernels:6.12.111` |  |
-| 6.6.157 | longterm | `ghcr.io/cilium/ci-kernels:6.6.157` |  |
-| 6.1.188 | longterm | `ghcr.io/cilium/ci-kernels:6.1.188` |  |
-| 5.15.221 | longterm | `ghcr.io/cilium/ci-kernels:5.15.221` |  |
-| 5.10.270 | longterm | `ghcr.io/cilium/ci-kernels:5.10.270` |  |
+| 7.4-rc6 | mainline | `ghcr.io/cilium/ci-kernels:7.4-rc6` | mainline |
+| 7.3.8 | stable | `ghcr.io/cilium/ci-kernels:7.3.8` | stable |
+| 6.18.67 | longterm | `ghcr.io/cilium/ci-kernels:6.18.67` | longterm |
+| 6.12.121 | longterm | `ghcr.io/cilium/ci-kernels:6.12.121` |  |
+| 6.6.164 | longterm | `ghcr.io/cilium/ci-kernels:6.6.164` |  |
+| 6.1.194 | longterm | `ghcr.io/cilium/ci-kernels:6.1.194` |  |
 <!-- versions:end -->
 
 Images are built for `linux/amd64` and `linux/arm64` targets.
