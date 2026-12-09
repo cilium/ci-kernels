@@ -54,6 +54,19 @@ for file in "$dir/config" "$dir/config-$ARCH"; do
 	read_config overrides "$file"
 done
 
+# Drop-ins are merged in lexical order, common ones first. Unlike the files
+# above, they may redefine options set by earlier files.
+shopt -s nullglob
+for file in "$dir"/config.d/*.config "$dir/config.d/$ARCH"/*.config; do
+	echo "Merging $file"
+	declare -A dropin=()
+	read_config dropin "$file"
+	for cfg in "${!dropin[@]}"; do
+		overrides[$cfg]="${dropin[$cfg]}"
+	done
+done
+shopt -u nullglob
+
 for cfg in "${!overrides[@]}"; do
 	echo "$cfg=${overrides[$cfg]}"
 	config[$cfg]="${overrides[$cfg]}"

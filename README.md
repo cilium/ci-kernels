@@ -128,7 +128,7 @@ process by hand from the merged commit:
 
 ```shell
 $ docker login ghcr.io
-$ ./scripts/buildx.sh 6.12.111 amd64,arm64 vmlinux --tag "ghcr.io/cilium/ci-kernels:$(./scripts/candidate-tag.sh 6.12.111)" --push
+$ ./scripts/buildx.sh 6.12.111 amd64,arm64 vmlinux --tag "$(./scripts/image.sh):$(./scripts/candidate-tag.sh 6.12.111)" --push
 $ ./scripts/promote.sh 6.12.111
 ```
 
@@ -150,6 +150,21 @@ To add a new config option:
    to the config as well.
 
 Add the config to the arch specific files if it isn't available in general.
+
+## Forking
+
+Forks can build their own kernels without modifying any files maintained here,
+so rebasing onto this repository doesn't conflict:
+
+- Put extra options in `build/config.d/*.config`, or in
+  `build/config.d/<arch>/*.config` (`arm64`, `x86_64`) if they are platform
+  specific. Drop-ins are merged in lexical order after the files above and may
+  override them. This repository never adds files to `build/config.d`.
+- Images are pushed to `ghcr.io/<owner>/<repo>` of the fork. CI and scripts
+  derive this from the `origin` remote, see
+  [scripts/image.sh](./scripts/image.sh).
+
+GitHub Actions need to be enabled on the fork before anything is built.
 
 ## Updating the builder
 

@@ -16,6 +16,6 @@ jobs:
       uses: actions/checkout@v7
 
     - name: Remove untagged images
-      run: ./.github/tidy-images.sh "${{ github.repository_owner }}" "ci-kernels"
+      run: ./.github/tidy-images.sh "${{ github.repository_owner }}" "${GITHUB_REPOSITORY#*/}"
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

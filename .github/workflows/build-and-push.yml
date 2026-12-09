@@ -34,7 +34,6 @@ on:
 env:
   # https://github.com/moby/buildkit/blob/master/docs/build-repro.md#source_date_epoch
   SOURCE_DATE_EPOCH: "1688605200" # Thu  6 Jul 01:00:00 UTC 2023
-  IMAGE: ghcr.io/${{ github.repository_owner }}/ci-kernels
 
 jobs:
   build-and-push:
@@ -53,7 +52,11 @@ jobs:
       env:
         VERSION: ${{ inputs.kernel_version }}
       run: |
+        # Follows the repository, so forks push to their own namespace.
+        image="$(scripts/image.sh)"
+
         {
+          echo "image=$image"
           echo "candidate=$(scripts/candidate-tag.sh "$VERSION")"
           # Fork PRs get a read-only token and can't push candidates.
           echo "push=${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}"
@@ -69,6 +72,7 @@ jobs:
     - name: Check for existing candidate images
       id: exists
       env:
+        IMAGE: ${{ steps.config.outputs.image }}
         CANDIDATE: ${{ steps.config.outputs.candidate }}
         IMAGE_TAG: ${{ inputs.image_tag }}
       run: |
@@ -147,11 +151,12 @@ jobs:
           linux/arm64
         build-args: |
           KERNEL_VERSION=${{ inputs.kernel_version }}
-        tags: ${{ env.IMAGE }}:${{ steps.config.outputs.candidate }}
+        tags: ${{ steps.config.outputs.image }}:${{ steps.config.outputs.candidate }}
         outputs: ${{ steps.config.outputs.push == 'true' && 'type=registry' || 'type=local,dest=/tmp/build/vmlinux' }}
 
     - name: Test kernel with vimto
       env:
+        IMAGE: ${{ steps.config.outputs.image }}
         CANDIDATE: ${{ steps.config.outputs.candidate }}
       run: |
         kernel="/tmp/build/vmlinux"
@@ -170,11 +175,12 @@ jobs:
           linux/arm64
         build-args: |
           KERNEL_VERSION=${{ inputs.kernel_version }}
-        tags: ${{ env.IMAGE }}:${{ steps.config.outputs.candidate }}-debug
+        tags: ${{ steps.config.outputs.image }}:${{ steps.config.outputs.candidate }}-debug
         outputs: ${{ steps.config.outputs.push == 'true' && 'type=registry' || 'type=local,dest=/tmp/build/vmlinux-debug' }}
 
     - name: Test debug kernel with vimto
       env:
+        IMAGE: ${{ steps.config.outputs.image }}
         CANDIDATE: ${{ steps.config.outputs.candidate }}
       run: |
         kernel="/tmp/build/vmlinux-debug"
@@ -198,7 +204,7 @@ jobs:
           linux/amd64
         build-args: |
           KERNEL_VERSION=${{ inputs.kernel_version }}
-        tags: ${{ env.IMAGE }}:${{ steps.config.outputs.candidate }}-selftests
+        tags: ${{ steps.config.outputs.image }}:${{ steps.config.outputs.candidate }}-selftests
         outputs: ${{ steps.config.outputs.push == 'true' && 'type=registry' || 'type=local,dest=/tmp/build/selftests-bpf' }}
 
     - name: Build selftests (debug)
@@ -218,7 +224,7 @@ jobs:
           linux/amd64
         build-args: |
           KERNEL_VERSION=${{ inputs.kernel_version }}
-        tags: ${{ env.IMAGE }}:${{ steps.config.outputs.candidate }}-selftests-debug
+        tags: ${{ steps.config.outputs.image }}:${{ steps.config.outputs.candidate }}-selftests-debug
         outputs: ${{ steps.config.outputs.push == 'true' && 'type=registry' || 'type=local,dest=/tmp/build/selftests-bpf-debug' }}
 
     - name: Report tolerated selftests failure

@@ -12,6 +12,7 @@ WORKDIR /usr/src/linux
 COPY ccache.conf /etc/ccache.conf
 
 COPY configure-vmlinux.sh env.sh config config-arm64 config-x86_64 .
+COPY config.d config.d/
 
 ARG KBUILD_BUILD_TIMESTAMP="Thu  6 Jul 01:00:00 UTC 2023"
 ARG KBUILD_BUILD_HOST="ci-kernels-builder"

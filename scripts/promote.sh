@@ -9,6 +9,8 @@ Promote candidate images to their public tags via a registry-side manifest
 copy. Nothing is pulled or built; the candidate images must already exist.
 Requires push access to the registry (docker login ghcr.io).
 
+Images are promoted within the repository printed by scripts/image.sh.
+
 Usage: $0 <kernel-version> [image-tag]
 
   kernel-version  version whose candidate images to promote, e.g. 6.12.111
@@ -32,9 +34,11 @@ fi
 
 version="$1"
 image_tag="${2:-}"
-readonly IMAGE="ghcr.io/cilium/ci-kernels"
 
 cd "$(dirname "$0")/.."
+
+IMAGE="$(scripts/image.sh)"
+readonly IMAGE
 
 if [ -n "$(git status --porcelain build)" ]; then
 	echo "Warning: build/ has uncommitted changes; the candidate tag likely" >&2
