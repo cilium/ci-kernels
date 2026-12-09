@@ -48,9 +48,9 @@ other tags of their channel by one or more releases.
 
 ## Running with `vimto`
 
-[vimto](https://github.com/lmb/vimto) is a tool for running interactive programs
-in microVMs. Running Go tests in a sandboxed kernel using a ci-kernels image is
-as simple as:
+[vimto](https://github.com/go-vimto/vimto) is a tool for running interactive
+programs in microVMs. Running Go tests in a sandboxed kernel using a ci-kernels
+image is as simple as:
 
 `vimto -kernel ghcr.io/cilium/ci-kernels:7.2.7 -- go test . -v`
 
@@ -85,7 +85,8 @@ jobs:
     - uses: actions/setup-go@v7
       with:
         go-version: stable
-    - run: go run lmb.io/vimto@latest -kernel ghcr.io/cilium/ci-kernels:${{ matrix.version }} -- go test ./...
+    - uses: go-vimto/vimto@v0.5.0
+    - run: vimto -kernel ghcr.io/cilium/ci-kernels:${{ matrix.version }} -- go test ./...
 ```
 
 Every merge to main that changes [matrix](./matrix) tags this repository as
