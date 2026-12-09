@@ -100,11 +100,6 @@ jobs:
     - name: Set up Docker Buildx
       uses: docker/setup-buildx-action@v4
 
-    - name: Install QEMU
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y --no-install-recommends qemu-system-x86
-
     - name: Set up Go
       uses: actions/setup-go@v7
       with:
@@ -114,10 +109,8 @@ jobs:
         # program.
         cache: false
 
-    - name: Install vimto
-      run: |
-        CGO_ENABLED=0 go install lmb.io/vimto@latest
-        sudo chmod 0666 /dev/kvm
+    - name: Install vimto and QEMU
+      uses: go-vimto/vimto@v0.5.0
 
     - name: Cache ccache output
       if: steps.exists.outputs.build == 'true'
