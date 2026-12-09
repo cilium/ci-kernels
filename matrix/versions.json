@@ -1,37 +1,29 @@
 [
   {
-    "version": "7.3-rc4",
+    "version": "7.4-rc6",
     "channel": "mainline",
     "image_tag": "mainline"
   },
   {
-    "version": "7.2.7",
+    "version": "7.3.8",
     "channel": "stable",
     "image_tag": "stable"
   },
   {
-    "version": "6.18.53",
+    "version": "6.18.67",
     "channel": "longterm",
     "image_tag": "longterm"
   },
   {
-    "version": "6.12.111",
+    "version": "6.12.121",
     "channel": "longterm"
   },
   {
-    "version": "6.6.157",
+    "version": "6.6.164",
     "channel": "longterm"
   },
   {
-    "version": "6.1.188",
-    "channel": "longterm"
-  },
-  {
-    "version": "5.15.221",
-    "channel": "longterm"
-  },
-  {
-    "version": "5.10.270",
+    "version": "6.1.194",
     "channel": "longterm"
   }
 ]
