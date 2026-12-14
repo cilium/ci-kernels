@@ -14,25 +14,9 @@ forking.
 
 ## Supported Versions
 
-Here's an up-to-date list of supported Linux kernel images available in the
-registry. Older images may be cleaned up at any time.
-
-The latest images in each channel receive a floating tag for those not
-particular about targeting specific versions.
-
-<!-- This table is maintained by `update-versions.py`, do not edit. -->
-<!-- versions:begin -->
-| Version | Channel | Image | Tag |
-|---|---|---|---|
-| 7.3-rc4 | mainline | `ghcr.io/cilium/ci-kernels:7.3-rc4` | mainline |
-| 7.2.7 | stable | `ghcr.io/cilium/ci-kernels:7.2.7` | stable |
-| 6.18.53 | longterm | `ghcr.io/cilium/ci-kernels:6.18.53` | longterm |
-| 6.12.111 | longterm | `ghcr.io/cilium/ci-kernels:6.12.111` |  |
-| 6.6.157 | longterm | `ghcr.io/cilium/ci-kernels:6.6.157` |  |
-| 6.1.188 | longterm | `ghcr.io/cilium/ci-kernels:6.1.188` |  |
-| 5.15.221 | longterm | `ghcr.io/cilium/ci-kernels:5.15.221` |  |
-| 5.10.270 | longterm | `ghcr.io/cilium/ci-kernels:5.10.270` |  |
-<!-- versions:end -->
+For an up-to-date list of supported Linux kernel images available in the
+registry consult `matrix/versions.json`. Older images may be cleaned up
+at any time.
 
 Images are built for `linux/amd64` and `linux/arm64` targets.
 
