@@ -5,7 +5,12 @@ tools for networking and eBPF.
 
 The output of this project are [vimto](https://github.com/lmb/vimto)-compatible
 OCI images pushed to
-[ghcr.io/cilium/ci-kernels](https://ghcr.io/cilium/ci-kernels).
+[ghcr.io/emnify/ci-kernels](https://ghcr.io/emnify/ci-kernels).
+
+Note: this is a fork of Cilium's [ci-kernels](https://github.com/cilium/ci-kernels).
+Cilium is reluctant to accept kernel configuration changes enabling more features
+and [encourages](https://github.com/cilium/ci-kernels/pull/101#issuecomment-6768925318)
+forking. 
 
 ## Supported Versions
 
