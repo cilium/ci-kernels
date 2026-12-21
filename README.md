@@ -19,12 +19,12 @@ particular about targeting specific versions.
 <!-- versions:begin -->
 | Version | Channel | Image | Tag |
 |---|---|---|---|
-| 7.4-rc6 | mainline | `ghcr.io/cilium/ci-kernels:7.4-rc6` | mainline |
-| 7.3.8 | stable | `ghcr.io/cilium/ci-kernels:7.3.8` | stable |
-| 6.18.67 | longterm | `ghcr.io/cilium/ci-kernels:6.18.67` | longterm |
-| 6.12.121 | longterm | `ghcr.io/cilium/ci-kernels:6.12.121` |  |
-| 6.6.164 | longterm | `ghcr.io/cilium/ci-kernels:6.6.164` |  |
-| 6.1.194 | longterm | `ghcr.io/cilium/ci-kernels:6.1.194` |  |
+| 7.4 | mainline | `ghcr.io/cilium/ci-kernels:7.4` | mainline |
+| 7.3.10 | stable | `ghcr.io/cilium/ci-kernels:7.3.10` | stable |
+| 6.18.70 | longterm | `ghcr.io/cilium/ci-kernels:6.18.70` | longterm |
+| 6.12.123 | longterm | `ghcr.io/cilium/ci-kernels:6.12.123` |  |
+| 6.6.166 | longterm | `ghcr.io/cilium/ci-kernels:6.6.166` |  |
+| 6.1.196 | longterm | `ghcr.io/cilium/ci-kernels:6.1.196` |  |
 <!-- versions:end -->
 
 Images are built for `linux/amd64` and `linux/arm64` targets.
